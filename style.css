@@ -1,0 +1,133 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    overscroll-behavior: none; /* убирает "резиновый" скролл/сдвиг на iOS */
+}
+
+body {
+    background: radial-gradient(circle at 50% 50%, #F0B8C1 0%, #C97A87 100%);
+    height: 100dvh;            /* вместо min-height: 100vh — реальная видимая высота на мобильных */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Manrope', sans-serif;
+}
+
+/* Резиновый контейнер вместо фиксированных 390x844 */
+.app-container {
+    /* ширина ограничена и экраном, и высотой (с учётом пропорции 390:844),
+       чтобы контейнер никогда не был выше видимой области */
+    width: min(390px, 100vw, calc(100dvh * 390 / 844));
+    aspect-ratio: 390 / 844;
+    height: auto;
+    position: relative;
+    container-type: size;   /* даёт доступ к cqw/cqh для детей */
+    container-name: app;
+}
+
+.deco, .player, .cover, .progress-bar-container, .time, .controls {
+    position: absolute;
+}
+
+/* Элементы фона (проценты пересчитаны из px в cqw/cqh) */
+.ball        { left: 2.05cqw; top: 3.08cqh;  width: 47.95cqw; height: 24.05cqh; }
+.bow         { left: 46.15cqw; top: 8.89cqh; width: 26.41cqw; height: 12.20cqh; transform: rotate(-20deg); }
+.musicholic  { left: 71.28cqw; top: 8.18cqh; width: 22.56cqw; height: 10.43cqh; }
+.camera      { left: 29.49cqw; top: 15.17cqh; width: 56.41cqw; height: 26.07cqh; }
+.notes       { left: 80.26cqw; top: 27.13cqh; width: 15.90cqw; height: 7.35cqh; }
+.porsche     { left: 13.08cqw; top: 65.05cqh; width: 72.05cqw; height: 17.30cqh; }
+.seal        { left: 71.03cqw; top: 78.44cqh; width: 25.13cqw; height: 14.45cqh; }
+.guitar      { left: 17.95cqw; top: 73.46cqh; width: 53.30cqw; height: 24.63cqh; transform: rotate(-112deg); }
+.kiss        { left: 6.15cqw; top: 83.77cqh; width: 22.56cqw; height: 10.07cqh; }
+
+/* Цветы выносим на передний план перед плеером */
+.flowers {
+    left: 5.13cqw; top: 29.50cqh; width: 27.44cqw; height: 12.68cqh;
+    z-index: 20;
+}
+
+/* Плеер (слой ниже диска и цветов) */
+.player {
+    left: 14.87cqw; top: 36.14cqh; width: 70.26cqw; height: 28.91cqh;
+    background-color: #F0B8C1;
+    border-radius: 10px;
+    z-index: 10;
+    container-type: size;   /* свой контейнер для внутренних элементов */
+    container-name: player;
+}
+
+/* Диск выносим на передний план перед плеером */
+.record {
+    left: 32.56cqw; top: 37.80cqh; width: 34.62cqw; height: 15.99cqh;
+    border-radius: 50%;
+    animation: spin 4s linear infinite;
+    animation-play-state: paused;
+    z-index: 20;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+/* Всё, что дальше — внутри .player, проценты считаются от его размера 274x244 */
+.cover {
+    left: 3.65cqw; top: 3.69cqh; width: 92.70cqw; height: 59.43cqh;
+    background-color: #FFDFDF;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar-container {
+    left: 4.38cqw; top: 72.95cqh; width: 91.24cqw; height: 6.15cqh;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.line {
+    position: absolute; width: 100%; height: 1.23cqh;
+    background-color: #FFE6E6; border-radius: 20px;
+}
+
+.filled-part {
+    position: absolute; width: 0%; height: 1.23cqh;
+    background-color: #5D2C32; border-radius: 20px;
+}
+
+.circle {
+    position: absolute; width: 2.92cqw; height: 2.92cqw;
+    background-color: #5D2C32; border-radius: 50%;
+    left: 0%; transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.time {
+    top: 78.28cqh;
+    font-size: 2.92cqw;
+    font-weight: 600;
+    color: #5D2C32;
+}
+
+.left-time  { left: 4.01cqw; }
+.right-time { right: 4.01cqw; }
+
+.controls {
+    left: 3.65cqw; top: 81.97cqh; width: 92.70cqw;
+    display: flex; justify-content: space-between; align-items: center;
+}
+
+.btn {
+    background: none; border: none; cursor: pointer;
+    display: flex; justify-content: center; align-items: center;
+    opacity: 0.8; transition: opacity 0.2s;
+}
+.btn:hover { opacity: 1; }
+.btn.active svg { stroke: #C97A87; }
